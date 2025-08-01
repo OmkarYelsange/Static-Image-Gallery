@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Gallery</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font from Google Fonts -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gray-900 text-gray-100 p-8 min-h-screen flex flex-col items-center"
+  >
+    <!-- Header Section -->
+    <div class="max-w-7xl mx-auto text-center mb-12">
+      <h1 class="text-5xl font-extrabold tracking-tight mb-4 text-white">
+        The Image Gallery
+      </h1>
+      <p class="text-lg text-gray-400 max-w-2xl mx-auto">
+        Discover a curated collection of beautiful images. Hover over them to
+        see a subtle zoom effect.
+      </p>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="flex justify-center flex-wrap gap-4 mb-12">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="nature">Nature</button>
+      <button class="filter-btn" data-filter="city">City</button>
+      <button class="filter-btn" data-filter="animals">Animals</button>
+    </div>
+
+    <!-- Image Grid -->
+    <div
+      id="gallery"
+      class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 max-w-7xl mx-auto w-full"
+    >
+      <!-- Images with data-category attributes for filtering -->
+      <div class="gallery-item" data-category="nature">
+        <img
+          src="https://placehold.co/600x400/1E3A8A/D1D5DB?text=Nature+1"
+          alt="A serene natural landscape."
+          class="w-full h-auto rounded-lg"
+        />
+      </div>
+      <div class="gallery-item" data-category="city">
+        <img
+          src="https://placehold.co/600x400/D97706/FDE68A?text=City+1"
+          alt="A bustling city at night."
+          class="w-full h-auto rounded-lg"
+        />
+      </div>
+      <div class="gallery-item" data-category="animals">
+        <img
+          src="https://placehold.co/600x400/065F46/D1FAE5?text=Animals+1"
+          alt="A majestic animal in its habitat."
+          class="w-full h-auto rounded-lg"
+        />
+      </div>
+      <div class="gallery-item" data-category="nature">
+        <img
+          src="https://placehold.co/600x400/047857/D1FAE5?text=Nature+2"
+          alt="A lush forest scene."
+          class="w-full h-auto rounded-lg"
+        />
+      </div>
+      <div class="gallery-item" data-category="city">
+        <img
+          src="https://placehold.co/600x400/991B1B/FCA5A5?text=City+2"
+          alt="Cityscape with towering buildings."
+          class="w-full h-auto rounded-lg"
+        />
+      </div>
+      <div class="gallery-item" data-category="animals">
+        <img
+          src="https://placehold.co/600x400/4B5563/E5E7EB?text=Animals+2"
+          alt="A wild animal portrait."
+          class="w-full h-auto rounded-lg"
+        />
+      </div>
+      <div class="gallery-item" data-category="nature">
+        <img
+          src="https://placehold.co/600x400/9D174D/FCE7F3?text=Nature+3"
+          alt="A tranquil lake and mountains."
+          class="w-full h-auto rounded-lg"
+        />
+      </div>
+      <div class="gallery-item" data-category="city">
+        <img
+          src="https://placehold.co/600x400/1F2937/F9FAFB?text=City+3"
+          alt="A city street at dusk."
+          class="w-full h-auto rounded-lg"
+        />
+      </div>
+    </div>
+
+    <!-- Lightbox View -->
+    <div id="lightbox" class="lightbox-container">
+      <div class="lightbox-content">
+        <img
+          id="lightbox-image"
+          src=""
+          alt="Enlarged image"
+          class="rounded-lg"
+        />
+        <!-- SVG icons for better visual quality -->
+        <span id="closeBtn" class="lightbox-icon top-4 right-4">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-8 w-8"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </span>
+        <span id="prevBtn" class="lightbox-icon left-4">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-8 w-8"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 19l-7-7 7-7"
+            />
+          </svg>
+        </span>
+        <span id="nextBtn" class="lightbox-icon right-4">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-8 w-8"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 5l7 7-7 7"
+            />
+          </svg>
+        </span>
+      </div>
+    </div>
+
+    <!-- Link to JavaScript file -->
+    <script src="script.js"></script>
+  </body>
+</html>
